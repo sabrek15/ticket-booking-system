@@ -51,4 +51,9 @@ public class EventController {
     public ResponseEntity<EventResponse> publishEvent(@PathVariable Long id) {
         return ResponseEntity.ok(eventService.publishEvent(id));
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<EventResponse>> searchEvents(@RequestParam("q") String query) {
+        return ResponseEntity.ok(eventService.searchEvents(query));
+    }
 }

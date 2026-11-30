@@ -127,4 +127,25 @@ public class EventServiceImpl implements EventService {
                 .ticketTiers(tiers)
                 .build();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    @Cacheable(
+            value = "event_search",
+            key = "#query.toLowerCase().trim()",
+            unless = "#result.isEmpty()"
+    )
+    public List<EventResponse> searchEvents(String query) {
+        if (query == null || query.trim().length() < 2) {
+            return List.of();
+        }
+
+        log.info("🔍 [Search] Executing PostgreSQL GIN Trigram Search for query: '{}'", query);
+
+        List<Event> events = eventRepository.searchEventsFuzzy(query);
+
+        return events.stream()
+                .map(this::mapToEventResponse)
+                .collect(Collectors.toList());
+    }
 }

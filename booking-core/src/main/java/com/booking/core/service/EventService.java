@@ -13,4 +13,5 @@ public interface EventService {
     List<EventResponse> getAllPublishedEvents();
     EventResponse getEventById(Long eventId);
     EventResponse publishEvent(Long eventId);
+    List<EventResponse> searchEvents(String query);
 }
